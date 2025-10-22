@@ -1,0 +1,180 @@
+*{
+	box-sizing: border-box;
+}
+body {
+	font-family: "Verdana";
+	font-size: 15px;
+}
+p {
+	color: black; 
+}
+a {
+	display: inline-block;
+	text-decoration: none;
+	color: white;
+}
+header {
+	background-color: #FFFF99;
+	padding: 10px 0;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	border-style: solid;
+	border-color: pink; 
+	z-index: 2;
+}
+header .container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+header .container .logo{
+	width: 100px;
+	border-radius: 50px;
+}
+header .container nav a
+ {
+	color:  #FF0088;
+	font-family: impact;
+	font-size: 30px;
+	letter-spacing: 10px;
+	text-shadow: -3px -3px 1px #000, 2px 2px 1px #000; 
+}
+#inicio {
+	position: relative;
+}
+#inicio img{
+	width: 100%;
+	display: block;
+}
+#inicio .bloque-inicio {
+	position: absolute;
+	top: 20%;
+	left: 65%;
+	width: 600px;
+	text-align: justify;
+	margin-left: -200px;
+} #inicio .bloque-inicio h1{
+	color: #00FFCC;
+	text-shadow:-2px -2px 2px #000;
+	font-size: 40px;
+}
+#inicio .bloque-inicio p{
+	font-size: 20px
+}
+.boton {
+	text-align:center;
+	text-decoration: none;
+	padding: 15px 20px;
+}  
+.boton.boton-azul{
+	color: white;
+	background-color: blue;
+	font-size: 30px;
+	font-weight: bold;
+	border: solid;
+	border-color: white;
+}
+.boton.boton-azul:hover{
+	color: blue;
+	background-color: white;
+}
+#gatos  {
+	background-image: url(../imagenes/gato13.jpg);
+	background-size: cover;
+	border: solid;
+}
+#gatos p {
+	color: #FFFF00;
+	font-size: 40px;
+	font-family: fantasy;
+	text-align: center;
+	text-shadow: -2px -2px 5px red,
+	0 0 25px white,
+	0 0 50px white,
+	0 0 100px white;
+	letter-spacing: 5px;
+	cursor: pointer;
+	text-transform: uppercase;
+}
+#gatos ul {
+	font-size: 30px;
+	color: white;
+	padding-left: 40%;
+}
+#gatos ul li {
+	margin-bottom: 10px;
+}
+#gatos ol {
+	font-size: 30px;
+	color: white;
+	padding-left: 40%;
+}
+#gatos ol li {
+	margin-bottom: 10px;
+}
+#contactenos{
+	position: relative;
+	background-color: #FCF5C7;
+	border: double;
+}
+#contactenos{
+	color: #0066FF;
+	text-align:45px;
+	text-shadow: -2px 3px 1px #000, 2px 2px 1px #000;
+}
+#contactenos form{
+	padding: 60px;
+	background-color: #FFC09F;
+	width: 600px;
+	margin-left: 20%
+	border: 4px solid black;
+}
+#contactenos form label{
+	color: black;
+	font-size: 16px;
+	font-family: impact;
+	letter-spacing: 7px;
+}
+#contactenos form . form-block{
+	width: 100%;
+	margin-bottom: 15px;
+}
+#contactenos form .form-blok .form-control{
+	display: block;
+	height: 40px;
+	width: 100%;
+	font-size: 16px;
+	border: 1px solid grey;
+	padding-inline: 5px 10px;
+}
+#contactenos from .form-block textarea{
+	display: block;
+	height: 100px;
+	font-size: 16px;
+	border: 1px solid grey;
+	width: 100%;
+	padding-inline: 5px 10px;
+}
+#contactenos form .form-blockl .bloque-ultimo{
+	display: block;
+	height: 100px;
+	font-size: 16px;
+	border: 1px solid grey;
+	width: 100%;
+	padding-inline: 5px 10px,
+}
+.columna-formulario{
+	padding-left: 15%;
+}
+.boton.boton-negro{
+	color: white;
+	background-color: black;
+	font-size: 30px;
+	font-weight: bold;
+}
+.boton.boton-negro:hover{
+	color: black;
+	background-color: white;
+}

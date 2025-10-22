@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cultura de Tupiza: Gastronomía, Danza, Música</title>
+    <style>
+        /* PALETA DE COLORES CÁLIDOS Y PASTELES */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FDF6EC;
+            color: #3E2C23;
+        }
+
+        header {
+            background-color: #85586F;
+            padding: 15px 0;
+            text-align: center;
+            color: white;
+        }
+
+        header img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 10px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin: 0;
+        }
+
+        nav {
+            background-color: #B66E5D;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #A9746E;
+        }
+
+        .welcome {
+            background-image: url('imagenes/img5.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            text-align: center;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            font-weight: bold;
+            background-blend-mode: overlay;
+            background-color: rgba(133, 88, 111, 0.6);
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 40px 0 20px;
+            font-size: 2.5em;
+            color: #5C3D2E;
+        }
+
+        .content {
+            margin: 0 auto;
+            padding: 20px;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: #FBE9E7;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(60, 40, 20, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .card h3 {
+            color: #85586F;
+        }
+
+        .card h4 {
+            color: #A9746E;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #A9746E;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1em;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #85586F;
+        }
+
+        footer {
+            background-color: #5C3D2E;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .welcome {
+                font-size: 1.5em;
+                padding: 0 10px;
+            }
+        }
+
+        /* === GALERÍA DE DANZA === */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Lightbox (imagen ampliada) */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .lightbox-content {
+            display: block;
+            margin: auto;
+            max-width: 80%;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 60px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="imagenes/img1.jpg" alt="Logo Tupiza">
+        <h1>Cultura de Tupiza: Gastronomía, Danza, Música</h1>
+    </header>
+
+    <nav>
+        <a href="#inicio">INICIO</a>
+        <a href="#recetas">RECETAS</a>
+        <a href="#musica">MÚSICA</a>
+        <a href="#danza">DANZA</a> 
+        <a href="#galeria">GALERÍA</a>
+    </nav>
+
+    <section id="inicio">
+        <div class="welcome">
+            Bienvenidos a la Cultura de Tupiza, explorando nuestra gastronomía, danza y música.
+        </div>
+    </section>
+
+    <!-- RECETAS -->
+    <section id="recetas">
+        <div class="section-title">Recetas de Platos Típicos</div>
+        <div class="content">
+            <div class="card">
+                <h3>Tamales Tupiceños</h3>
+                <h4>Ingredientes:</h4>
+                <ul>
+                    <li>Maíz pelado</li>
+                    <li>Yemas y claras de huevo</li>
+                    <li>Azúcar, sal</li>
+                    <li>Carne de cerdo asado y charque</li>
+                    <li>Cebolla, tomate, ají colorado molido y frito</li>
+                    <li>Huevos duros, pasas de uva, aceite</li>
+                </ul>
+                <h4>Preparación:</h4>
+                <p>Remoje el maíz, cocínelo hasta que reviente y muélalo. Mezcle con yemas, azúcar y sal. Prepare un relleno con carne, cebolla, tomate y ají colorado. Arme los tamales, páselos por clara de huevo y fría.</p>
+                <img src="imagenes/img2.jpg" alt="Tamales Tupiceños">
+            </div>
+
+            <div class="card">
+                <h3>Ají de Palqui Tupiceño</h3>
+                <h4>Ingredientes:</h4>
+                <ul>
+                    <li>Ají amarillo molido, cebolla, tomate, ajo</li>
+                    <li>Palqui, habas, arvejas, aceite, comino, pimienta</li>
+                </ul>
+                <h4>Preparación:</h4>
+                <p>Cocine el palqui y las verduras por separado. Prepare un ahogado con cebolla, tomate, ají y condimentos. Mezcle todo y sirva con papas cocidas y huevo duro.</p>
+                <img src="imagenes/img4.jpg" alt="Ají de Palqui Tupiceño">
+            </div>
+
+            <div class="card">
+                <h3>K'hasaucho</h3>
+                <p>Plato tradicional preparado con pollo, papas, locoto, tomate, ajo, cebolla y especias. Se acompaña con llajua y refleja la calidez de la gastronomía tupiceña.</p>
+                <img src="imagenes/img3.jpg" alt="K'hasaucho">
+            </div>
+        </div>
+    </section>
+
+    <!-- MÚSICA -->
+    <section id="musica">
+        <div class="section-title">Música de Tupiza</div>
+        <div class="content">
+            <div class="card">
+                <p>A LAS DEL WILLI (Tonada tupiceña)</p>
+                <h3>Leo Vargas Wuayar</h3>
+                <a href="https://youtu.be/UclSYRHRmmY?si=Bf4EIZchKBxfruuP" target="_blank">
+                    <button>Escuchar en YouTube</button>
+                </a>
+            </div>
+            <div class="card">
+                <p>TUPIZA</p>
+                <h3>Los Kjarkas</h3>
+                <a href="https://youtu.be/50OtGRrfnZs?si=_eaGWVhdkuM4p3rC" target="_blank">
+                    <button>Escuchar en YouTube</button>
+                </a>
+            </div>
+            <div class="card">
+                <p>La Tupiceña "Luna Negra"</p>
+                <h3>Crizz García - Juan José Gamarra</h3>
+                <a href="https://youtu.be/lRXMSmDRzek?si=YhD6HCWk7wsYNBQw" target="_blank">
+                    <button>Escuchar en YouTube</button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DANZA -->
+    <section id="danza">
+        <div class="section-title">Danzas de Tupiza</div>
+        <div class="content">
+            <div class="card">
+                <h3>Tinku Tupiceño</h3>
+                <p>La danza de los Chicheños es típica de Tupiza porque nació en esa región, forma parte esencial de su historia, identidad y fiestas tradicionales, y representa la alegría y el espíritu del pueblo chicheño que habita en la provincia Sud Chichas</p>
+                <img src="imagenes/img.3.jpg" width="50" height="50" alt="Danza chicheños">
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE DANZA -->
+    <section id="galeria">
+        <div class="section-title">Galería de Danza: Tinku Tupiceño</div>
+        <div class="gallery">
+            <img src="imagenes/tinku1.jpg" alt="Tinku Tupiceño 1">
+            <img src="imagenes/tinku2.jpg" alt="Tinku Tupiceño 2">
+            <img src="imagenes/tinku3.jpg" alt="Tinku Tupiceño 3">
+            <img src="imagenes/tinku4.jpg" alt="Tinku Tupiceño 4">
+            <img src="imagenes/tinku5.jpg" alt="Tinku Tupiceño 5">
+        </div>
+    </section>
+
+    <!-- Modal para ver imágenes ampliadas -->
+    <div id="lightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- FORMULARIO DE CONSULTAS -->
+    <section id="contactenos">
+        <div class="section-title">Formulario de Consultas</div>
+        <div style="max-width:700px;margin:0 auto;padding:20px;">
+            <label>NOMBRES</label>
+            <input type="text" name="nom" id="nom" placeholder="Ingrese su nombre" style="width:100%;padding:8px;margin:5px 0;">
+            
+            <label>APELLIDO PATERNO</label>
+            <input type="text" name="apel" id="apel" placeholder="Ingrese su apellido paterno" style="width:100%;padding:8px;margin:5px 0;">
+            
+            <label>APELLIDO MATERNO</label>
+            <input type="text" name="apelm" id="apelm" placeholder="Ingrese su apellido materno" style="width:100%;padding:8px;margin:5px 0;">
+            
+            <label>CORREO</label>
+            <input type="email" name="email" id="email" placeholder="Ingrese su correo electrónico" style="width:100%;padding:8px;margin:5px 0;">
+            
+            <label>CELULAR</label>
+            <input type="text" name="cel" id="cel" placeholder="Ingrese su celular" style="width:100%;padding:8px;margin:5px 0;">
+            
+            <label>DIRECCIÓN</label>
+            <input type="text" name="dir" id="dir" placeholder="Ingrese su dirección" style="width:100%;padding:8px;margin:5px 0;">
+            
+            <label>MENSAJE</label>
+            <textarea name="men" id="men" placeholder="Ingrese su consulta" style="width:100%;height:100px;padding:8px;margin:5px 0;"></textarea>
+            
+            <label>FECHA</label>
+            <input type="date" name="fecha" id="fecha" style="width:100%;padding:8px;margin:5px 0;">
+        </div>
+    </section>
+
+    <footer>
+        <img src="imagenes/logo.jpg" alt="Logo" style="width:80px;border-radius:50%;margin-bottom:10px;">
+        <p>Nuestras sucursales se encuentran en Santa Cruz, La Paz, Cochabamba, Tarija, Potosí y Tupiza.</p>
+        <h3>Datos de contacto</h3>
+        <ul style="list-style:none;padding:0;">
+            <li>correo123@gmail.com</li>
+            <li>73865218</li>
+            <li><a href="#" style="color:white;">Calle Andrade #550</a></li>
+        </ul>
+        <h3>Redes Sociales</h3>
+        <ul style="list-style:none;padding:0;">
+            <li><a href="#" style="color:white;">Facebook</a></li>
+            <li><a href="#" style="color:white;">TikTok</a></li>
+            <li><a href="#" style="color:white;">WhatsApp</a></li>
+        </ul>
+        <p>Derechos reservados - 2025 <a href="#" style="color:white;">privado.org</a></p>
+    </footer>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.close');
+
+        document.querySelectorAll('.gallery img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightbox.style.display = 'block';
+                lightboxImg.src = img.src;
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            lightbox.style.display = 'none';
+        });
+
+        lightbox.addEventListener('click', e => {
+            if (e.target === lightbox) {
+                lightbox.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
