@@ -1,402 +1,407 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Cultura de Tupiza: Gastronomía, Danza, Música</title>
-    <style>
-        /* PALETA DE COLORES CÁLIDOS Y PASTELES */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #FDF6EC;
-            color: #3E2C23;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cultura de Tupiza: Gastronomía, Danza, Música</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Roboto', sans-serif;
+    margin:0; padding:0;
+    background-color:#F9F3EE;
+    color:#3B2F2F;
+    scroll-behavior: smooth;
+}
 
-        header {
-            background-color: #85586F;
-            padding: 15px 0;
-            text-align: center;
-            color: white;
-        }
+/* HEADER */
+header {
+    background-color:#7B3F00;
+    padding:15px 0;
+    text-align:center;
+    color:#FFF3E2;
+}
+header img {
+    width:130px; height:130px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #FFE5B4;
+    transition: transform 0.5s;
+}
+header img:hover { transform: rotate(10deg) scale(1.05);}
+h1 { font-size:2.2em; margin:0; }
 
-        header img {
-            width: 120px;
-            height: auto;
-            margin-bottom: 10px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid white;
-        }
+/* NAV FIXED */
+nav {
+    background-color:#A0522D;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    box-shadow:0 2px 8px rgba(60,30,10,0.3);
+    position: sticky;
+    top:0;
+    z-index:999;
+}
+nav a {
+    color:#FFF3E2;
+    padding:12px 22px;
+    text-decoration:none;
+    font-weight:bold;
+    transition: all 0.3s;
+}
+nav a:hover { background-color:#8B3E2F; border-radius:8px; }
 
-        h1 {
-            font-size: 2em;
-            margin: 0;
-        }
+/* INICIO */
+#welcome {
+    background-image:url('imagenes/img5.jpg');
+    background-size:cover;
+    background-attachment: fixed;
+    background-position:center;
+    height:420px;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-size:2em;
+    font-weight:bold;
+    background-blend-mode: overlay;
+    background-color: rgba(120,50,20,0.65);
+    padding:20px;
+    opacity:0;
+    transform: translateY(-30px);
+    animation: fadeIn 1.5s forwards;
+}
+@keyframes fadeIn { to {opacity:1; transform: translateY(0);} }
 
-        nav {
-            background-color: #B66E5D;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
+.intro-section {
+    background-color:#F6E5D1;
+    padding:50px 25px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(60,30,10,0.2);
+    opacity:0;
+    transform: translateY(30px);
+    transition: all 1s ease-out;
+}
+.intro-section.visible { opacity:1; transform: translateY(0); }
 
-        nav a {
-            display: inline-block;
-            color: white;
-            padding: 12px 20px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
+.intro-section h2 { color:#7B3F00; font-size:2.3em; margin-bottom:15px;}
+.intro-section p { max-width:900px; margin:0 auto; line-height:1.8; font-size:1.1em; color:#4B2E05; }
 
-        nav a:hover {
-            background-color: #A9746E;
-        }
+.culture-icons {
+    display:flex; justify-content:center; flex-wrap:wrap; gap:30px; margin-top:30px;
+}
+.icon-card {
+    background-color:#FFF3E2;
+    border-radius:15px;
+    padding:20px;
+    width:220px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(80,40,10,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.icon-card:hover { transform: scale(1.1) translateY(-5px); box-shadow:0 8px 20px rgba(80,40,10,0.4);}
+.icon-card img { width:70px; height:70px; margin-bottom:10px; transition: transform 0.5s; }
+.icon-card img:hover { transform: rotate(15deg) scale(1.2);}
+.icon-card h3 { color:#8B3E2F; font-size:1.2em; }
+.icon-card p { font-size:0.95em; color:#5C3D2E; }
 
-        .welcome {
-            background-image: url('imagenes/img5.jpg');
-            background-size: cover;
-            background-position: center;
-            height: 400px;
-            text-align: center;
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 2em;
-            font-weight: bold;
-            background-blend-mode: overlay;
-            background-color: rgba(133, 88, 111, 0.6);
-            padding: 0 20px;
-        }
+/* SECCIONES */
+.section-title { text-align:center; margin:50px 0 25px; font-size:2.5em; color:#5C3327; border-bottom:3px solid #B87333; display:inline-block; padding-bottom:8px;}
+.content { margin:0 auto; padding:20px; max-width:1200px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px;}
+.card { background-color:#F6E5D1; padding:20px; border-radius:15px; box-shadow:0 5px 10px rgba(60,30,10,0.2); transition: transform 0.5s, box-shadow 0.5s, opacity 1s; opacity:0; transform: translateY(30px);}
+.card.visible { opacity:1; transform: translateY(0);}
+.card:hover { transform:scale(1.05); box-shadow:0 10px 20px rgba(80,40,10,0.4);}
+.card img { width:100%; border-radius:10px; margin-top:10px; }
 
-        .section-title {
-            text-align: center;
-            margin: 40px 0 20px;
-            font-size: 2.5em;
-            color: #5C3D2E;
-        }
+/* BOTONES */
+button { background-color:#8B3E2F; color:white; border:none; padding:10px 20px; border-radius:8px; font-size:1em; margin-top:10px; cursor:pointer; transition: all 0.3s; }
+button:hover { background-color:#A0522D; transform: translateY(-3px); }
 
-        .content {
-            margin: 0 auto;
-            padding: 20px;
-            max-width: 1200px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
+/* GALERÍA */
+.gallery { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:15px; padding:20px; max-width:1200px; margin:0 auto;}
+.gallery img, .gallery video { width:100%; height:250px; object-fit:cover; border-radius:10px; cursor:pointer; transition: transform 0.5s, box-shadow 0.5s; }
+.gallery img:hover, .gallery video:hover { transform: scale(1.07); box-shadow:0 10px 20px rgba(80,40,10,0.5); }
 
-        .card {
-            background-color: #FBE9E7;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(60, 40, 20, 0.1);
-            transition: transform 0.3s ease;
-        }
+/* LIGHTBOX */
+.lightbox { display:none; position: fixed; z-index:999; padding-top:60px; left:0; top:0; width:100%; height:100%; overflow:auto; background-color: rgba(0,0,0,0.8);}
+.lightbox-content { display:block; margin:auto; max-width:80%; border-radius:10px;}
+.close { position:absolute; top:30px; right:60px; color:white; font-size:40px; font-weight:bold; cursor:pointer; }
 
-        .card:hover {
-            transform: scale(1.03);
-        }
+/* FOOTER */
+footer { background-color:#4B2E05; color:white; text-align:center; padding:25px; margin-top:40px; border-top:4px solid #B87333; }
+footer ul { list-style:none; padding:0; }
+footer a { color:white; text-decoration:none; }
+footer a:hover { text-decoration:underline; }
 
-        .card h3 {
-            color: #85586F;
-        }
+/* MEDIA QUERIES */
+@media(max-width:768px){
+    .intro-section { padding:30px 15px;}
+    .card { grid-template-columns:1fr;}
+    .gallery img, .gallery video { height:200px;}
+}
+/* FONDO GENERAL PARA SECCIONES CULTURALES */
+#inicio, #recetas, #musica, #galeria {
+    background-image: url('imagenes/mjj.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    position: relative;
+    z-index: 0;
+}
 
-        .card h4 {
-            color: #A9746E;
-        }
-
-        .card ul {
-            padding-left: 20px;
-        }
-
-        .card p {
-            line-height: 1.6;
-        }
-
-        .card img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-top: 10px;
-        }
-
-        button {
-            background-color: #A9746E;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-size: 1em;
-            margin-top: 10px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-
-        button:hover {
-            background-color: #85586F;
-        }
-
-        footer {
-            background-color: #5C3D2E;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            margin-top: 40px;
-        }
-
-        @media (max-width: 768px) {
-            .welcome {
-                font-size: 1.5em;
-                padding: 0 10px;
-            }
-        }
-
-        /* === GALERÍA DE DANZA === */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            padding: 20px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .gallery img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-
-        .gallery img:hover {
-            transform: scale(1.05);
-        }
-
-        /* Lightbox (imagen ampliada) */
-        .lightbox {
-            display: none;
-            position: fixed;
-            z-index: 999;
-            padding-top: 60px;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.8);
-        }
-
-        .lightbox-content {
-            display: block;
-            margin: auto;
-            max-width: 80%;
-            border-radius: 10px;
-        }
-
-        .close {
-            position: absolute;
-            top: 30px;
-            right: 60px;
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-    </style>
+/* CAPA SUAVE PARA LEER MEJOR EL TEXTO */
+#inicio::before,
+#recetas::before,
+#musica::before,
+#galeria::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(255, 245, 230, 0.75); /* tono claro para resaltar texto */
+    z-index: -1;
+}
+#danza {
+  display: flex;
+  justify-content: center;  /* Centra horizontalmente */
+  align-items: center;      /* Centra verticalmente */
+  flex-direction: column;   /* Coloca los elementos en columna */
+  min-height: 400px;        /* Ajusta la altura según lo que necesites */
+}
+</style>
 </head>
 <body>
 
-    <header>
-        <img src="imagenes/img1.jpg" alt="Logo Tupiza">
-        <h1>Cultura de Tupiza: Gastronomía, Danza, Música</h1>
-    </header>
+<header>
+<img src="imagenes/img1.jpg" alt="Logo Tupiza">
+<h1>Cultura de Tupiza: Gastronomía, Danza, Música y Tradición</h1>
+</header>
 
-    <nav>
-        <a href="#inicio">INICIO</a>
-        <a href="#recetas">RECETAS</a>
-        <a href="#musica">MÚSICA</a>
-        <a href="#danza">DANZA</a> 
-        <a href="#galeria">GALERÍA</a>
-    </nav>
+<nav>
+<a href="#inicio">INICIO</a>
+<a href="#recetas">RECETAS</a>
+<a href="#musica">MÚSICA</a>
+<a href="#danza">DANZA</a>
+<a href="#galeria">GALERÍA</a>
+<a href="#contactenos">CONTACTO</a>
+</nav>
 
-    <section id="inicio">
-        <div class="welcome">
-            Bienvenidos a la Cultura de Tupiza, explorando nuestra gastronomía, danza y música.
-        </div>
-    </section>
+<!-- INICIO -->
+<section id="inicio">
+<div id="welcome"> Bienvenidos a la Cultura Viva de Tupiza </div>
+<div class="intro-section">
+<h2>Tupiza: Corazón Cultural de los Chichas</h2>
+<p>Tupiza, la “Joya del Sur”, combina historia, tradición y belleza natural. Sus paisajes rocosos y quebradas hacen de este lugar un sitio único. La cultura chicheña se refleja en la gastronomía, la música y la danza.</p>
+<p>Los festivales y celebraciones muestran la alegría y creatividad del pueblo. La música folclórica y las danzas tradicionales forman parte del patrimonio vivo de la región. Sus platos combinan sabores ancestrales con ingredientes autóctonos.</p>
+<p>Las tradiciones se transmiten de generación en generación, manteniendo viva la identidad cultural de Tupiza. Cada fiesta y plato es una experiencia de color, sabor y emoción.</p>
+<div class="culture-icons">
+<div class="icon-card"><img src="imagenes/image.k.jpg"><h3>Gastronomía</h3><p>Platos típicos que reflejan la tradición y creatividad local.</p></div>
+<div class="icon-card"><img src="imagenes/mujer_orig.jpg"><h3>Danza</h3><p>Danzas que cuentan historias y celebran la identidad.</p></div>
+<div class="icon-card"><img src="imagenes/tarqueada03.jpg"><h3>Música</h3><p>Melodías que acompañan la vida y la fiesta del pueblo.</p></div>
+</div>
+</div>
+</section>
 
-    <!-- RECETAS -->
-    <section id="recetas">
-        <div class="section-title">Recetas de Platos Típicos</div>
-        <div class="content">
-            <div class="card">
-                <h3>Tamales Tupiceños</h3>
-                <h4>Ingredientes:</h4>
-                <ul>
-                    <li>Maíz pelado</li>
-                    <li>Yemas y claras de huevo</li>
-                    <li>Azúcar, sal</li>
-                    <li>Carne de cerdo asado y charque</li>
-                    <li>Cebolla, tomate, ají colorado molido y frito</li>
-                    <li>Huevos duros, pasas de uva, aceite</li>
-                </ul>
-                <h4>Preparación:</h4>
-                <p>Remoje el maíz, cocínelo hasta que reviente y muélalo. Mezcle con yemas, azúcar y sal. Prepare un relleno con carne, cebolla, tomate y ají colorado. Arme los tamales, páselos por clara de huevo y fría.</p>
-                <img src="imagenes/img2.jpg" alt="Tamales Tupiceños">
-            </div>
+<!-- RECETAS -->
+<section id="recetas">
+<div class="section-title">Recetas de Platos Típicos</div>
+<div class="content">
+<div class="card"><h3>Tamales Tupiceños</h3><h4>Ingredientes:</h4><ul><li>Maíz pelado</li><li>Yemas y claras de huevo</li><li>Azúcar, sal</li><li>Carne de cerdo asado y charque</li><li>Cebolla, tomate, ají colorado molido y frito</li><li>Huevos duros, pasas de uva, aceite</li></ul><h4>Preparación:</h4><p>
+Comienza remojando el maíz en agua fría durante unas cuatro horas, para que se ablande y sea más fácil de cocinar. Luego, colócalo en una olla con agua hirviendo y déjalo cocer hasta que los granos revienten. Una vez cocido, muélelo hasta obtener una masa fina y homogénea. Agrega las yemas de huevo, el azúcar y una pizca de sal, mezclando bien hasta formar una masa suave y manejable.
 
-            <div class="card">
-                <h3>Ají de Palqui Tupiceño</h3>
-                <h4>Ingredientes:</h4>
-                <ul>
-                    <li>Ají amarillo molido, cebolla, tomate, ajo</li>
-                    <li>Palqui, habas, arvejas, aceite, comino, pimienta</li>
-                </ul>
-                <h4>Preparación:</h4>
-                <p>Cocine el palqui y las verduras por separado. Prepare un ahogado con cebolla, tomate, ají y condimentos. Mezcle todo y sirva con papas cocidas y huevo duro.</p>
-                <img src="imagenes/img4.jpg" alt="Ají de Palqui Tupiceño">
-            </div>
+Aparte, prepara el relleno. Pica finamente la carne de cerdo y, en una sartén con un poco de aceite, sofríe la cebolla hasta que esté transparente. Sazona con sal, pimienta y comino al gusto. Añade el charque desmenuzado y, cuando esté cocido, incorpora la carne de cerdo (si decides usarla) junto con el tomate picado. Cocina a fuego medio hasta que el tomate se deshaga y los sabores se integren. Agrega el ají colorado disuelto en media taza de agua y deja cocer hasta que la mezcla esté espesa y casi seca. Finalmente, añade las pasas de uva y los huevos duros picados, removiendo suavemente.
 
-            <div class="card">
-                <h3>K'hasaucho</h3>
-                <p>Plato tradicional preparado con pollo, papas, locoto, tomate, ajo, cebolla y especias. Se acompaña con llajua y refleja la calidez de la gastronomía tupiceña.</p>
-                <img src="imagenes/img3.jpg" alt="K'hasaucho">
-            </div>
-        </div>
-    </section>
+Para formar los tamales, toma una porción de masa y aplánala en la palma de la mano. Coloca en el centro dos cucharadas del relleno preparado y cubre con otra porción de masa, sellando bien los bordes para evitar que se abra durante la cocción.
 
-    <!-- MÚSICA -->
-    <section id="musica">
-        <div class="section-title">Música de Tupiza</div>
-        <div class="content">
-            <div class="card">
-                <p>A LAS DEL WILLI (Tonada tupiceña)</p>
-                <h3>Leo Vargas Wuayar</h3>
-                <a href="https://youtu.be/UclSYRHRmmY?si=Bf4EIZchKBxfruuP" target="_blank">
-                    <button>Escuchar en YouTube</button>
-                </a>
-            </div>
-            <div class="card">
-                <p>TUPIZA</p>
-                <h3>Los Kjarkas</h3>
-                <a href="https://youtu.be/50OtGRrfnZs?si=_eaGWVhdkuM4p3rC" target="_blank">
-                    <button>Escuchar en YouTube</button>
-                </a>
-            </div>
-            <div class="card">
-                <p>La Tupiceña "Luna Negra"</p>
-                <h3>Crizz García - Juan José Gamarra</h3>
-                <a href="https://youtu.be/lRXMSmDRzek?si=YhD6HCWk7wsYNBQw" target="_blank">
-                    <button>Escuchar en YouTube</button>
-                </a>
-            </div>
-        </div>
-    </section>
+Cuando todos los tamales estén listos, pásalos por clara de huevo batida para darles un acabado crujiente y fríelos en aceite caliente hasta que estén dorados por fuera.
 
-    <!-- DANZA -->
-    <section id="danza">
-        <div class="section-title">Danzas de Tupiza</div>
-        <div class="content">
-            <div class="card">
-                <h3>Tinku Tupiceño</h3>
-                <p>La danza de los Chicheños es típica de Tupiza porque nació en esa región, forma parte esencial de su historia, identidad y fiestas tradicionales, y representa la alegría y el espíritu del pueblo chicheño que habita en la provincia Sud Chichas</p>
-                <img src="imagenes/img.3.jpg" width="50" height="50" alt="Danza chicheños">
-            </div>
-        </div>
-    </section>
+Sirve los tamales calientes, acompañados de una taza de café o una bebida tradicional. Este delicioso plato combina lo dulce, lo salado y lo picante en una preparación típica de la gastronomía boliviana, perfecta para compartir en reuniones familiares o festividades.
 
-    <!-- GALERÍA DE DANZA -->
-    <section id="galeria">
-        <div class="section-title">Galería de Danza: Tinku Tupiceño</div>
-        <div class="gallery">
-            <img src="imagenes/tinku1.jpg" alt="Tinku Tupiceño 1">
-            <img src="imagenes/tinku2.jpg" alt="Tinku Tupiceño 2">
-            <img src="imagenes/tinku3.jpg" alt="Tinku Tupiceño 3">
-            <img src="imagenes/tinku4.jpg" alt="Tinku Tupiceño 4">
-            <img src="imagenes/tinku5.jpg" alt="Tinku Tupiceño 5">
-        </div>
-    </section>
+</p><img src="imagenes/img2.jpg" alt="Tamales Tupiceños"><p>Este plato representa la tradición familiar y la alegría de las festividades tupiceñas.</p></div>
 
-    <!-- Modal para ver imágenes ampliadas -->
-    <div id="lightbox" class="lightbox">
-        <span class="close">&times;</span>
-        <img class="lightbox-content" id="lightbox-img">
-    </div>
+<div class="card"><h3>Ají de Palqui Tupiceño</h3><h4>Ingredientes:</h4><ul><li>Ají amarillo molido, cebolla, tomate, ajo</li><li>Palqui, habas, arvejas, aceite, comino, pimienta</li></ul><h4>Preparación:</h4><p>
+Comienza lavando bien el palqui y colócalo en una olla con agua y sal. Cocina a fuego medio hasta que las hojas estén suaves, y luego reserva una taza del agua de cocción para utilizar más adelante.
 
-    <!-- FORMULARIO DE CONSULTAS -->
-    <section id="contactenos">
-        <div class="section-title">Formulario de Consultas</div>
-        <div style="max-width:700px;margin:0 auto;padding:20px;">
-            <label>NOMBRES</label>
-            <input type="text" name="nom" id="nom" placeholder="Ingrese su nombre" style="width:100%;padding:8px;margin:5px 0;">
-            
-            <label>APELLIDO PATERNO</label>
-            <input type="text" name="apel" id="apel" placeholder="Ingrese su apellido paterno" style="width:100%;padding:8px;margin:5px 0;">
-            
-            <label>APELLIDO MATERNO</label>
-            <input type="text" name="apelm" id="apelm" placeholder="Ingrese su apellido materno" style="width:100%;padding:8px;margin:5px 0;">
-            
-            <label>CORREO</label>
-            <input type="email" name="email" id="email" placeholder="Ingrese su correo electrónico" style="width:100%;padding:8px;margin:5px 0;">
-            
-            <label>CELULAR</label>
-            <input type="text" name="cel" id="cel" placeholder="Ingrese su celular" style="width:100%;padding:8px;margin:5px 0;">
-            
-            <label>DIRECCIÓN</label>
-            <input type="text" name="dir" id="dir" placeholder="Ingrese su dirección" style="width:100%;padding:8px;margin:5px 0;">
-            
-            <label>MENSAJE</label>
-            <textarea name="men" id="men" placeholder="Ingrese su consulta" style="width:100%;height:100px;padding:8px;margin:5px 0;"></textarea>
-            
-            <label>FECHA</label>
-            <input type="date" name="fecha" id="fecha" style="width:100%;padding:8px;margin:5px 0;">
-        </div>
-    </section>
+Mientras tanto, prepara el ahogado. En una sartén con un poco de aceite caliente, sofríe la cebolla finamente picada junto con el ajo y el tomate hasta que estén tiernos. Añade el ají amarillo molido, el comino y la pimienta, y cocina por unos minutos más hasta que los ingredientes suelten su aroma. Si decides usar charque, fríelo en este momento para que quede crujiente y con un sabor intenso.
 
-    <footer>
-        <img src="imagenes/logo.jpg" alt="Logo" style="width:80px;border-radius:50%;margin-bottom:10px;">
-        <p>Nuestras sucursales se encuentran en Santa Cruz, La Paz, Cochabamba, Tarija, Potosí y Tupiza.</p>
-        <h3>Datos de contacto</h3>
-        <ul style="list-style:none;padding:0;">
-            <li>correo123@gmail.com</li>
-            <li>73865218</li>
-            <li><a href="#" style="color:white;">Calle Andrade #550</a></li>
-        </ul>
-        <h3>Redes Sociales</h3>
-        <ul style="list-style:none;padding:0;">
-            <li><a href="#" style="color:white;">Facebook</a></li>
-            <li><a href="#" style="color:white;">TikTok</a></li>
-            <li><a href="#" style="color:white;">WhatsApp</a></li>
-        </ul>
-        <p>Derechos reservados - 2025 <a href="#" style="color:white;">privado.org</a></p>
-    </footer>
+A continuación, incorpora el palqui cocido al ahogado junto con las habas y las arvejas. Añade la taza del caldo reservado y mezcla bien. Cocina a fuego lento, removiendo de vez en cuando, hasta que las verduras estén blandas y los sabores se integren completamente, formando un guiso espeso y aromático.
 
-    <script>
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const closeBtn = document.querySelector('.close');
+En una olla aparte, pela y cuece las papas en agua con sal hasta que estén tiernas. Una vez listas, escúrrelas y resérvalas para acompañar el plato.
 
-        document.querySelectorAll('.gallery img').forEach(img => {
-            img.addEventListener('click', () => {
-                lightbox.style.display = 'block';
-                lightboxImg.src = img.src;
-            });
-        });
+Sirve el ají de palqui caliente, acompañado de las papas cocidas y, si lo preparaste, del charque frito encima. Para darle un toque final, puedes decorar con huevo duro picado o una ramita de perejil.
 
-        closeBtn.addEventListener('click', () => {
-            lightbox.style.display = 'none';
-        });
+Como sugerencia, este delicioso plato se disfruta aún más con una porción de llajua con suyco, que realza su sabor con un toque fresco y picante. El ají de palqui es una muestra de la cocina tradicional boliviana, lleno de color, aroma y sabor que recuerda a los hogares del sur del país.
+.</p><img src="imagenes/img4.jpg" alt="Ají de Palqui Tupiceño"><p>Un plato lleno de color y sabor que refleja la riqueza agrícola de Tupiza.</p></div>
 
-        lightbox.addEventListener('click', e => {
-            if (e.target === lightbox) {
-                lightbox.style.display = 'none';
-            }
-        });
-    </script>
+<div class="card"><h3>K'hasaucho</h3><p>Plato tradicional con pollo, papas, locoto, tomate, ajo, cebolla y especias. Se acompaña con llajua.
+<h4>Ingredientes</h4>
+                <li>4 presas de pollo</li>
+       <li> 2 cebollas</li>
+       <li>1 locoto (ají picante)</li>
+       <li>2 tomates</li>
+       <li>1 ramita de perejil</li>
+       <li> 2 dientes de ajo</li>
+       <li> 1 cucharadita de orégano</li>
+       <li> 1 cucharadita de pimentón</li>
+       <li> 4 papas</li>
+       <li> Sal al gusto</li>
+       <li>Aceite</li>
+       <h4>Preparacion</h4><p>
+Comienza lavando bien las presas de pollo y colócalas en una olla con agua y sal al gusto. Cocina a fuego medio durante unos 30 minutos, o hasta que el pollo esté tierno y bien cocido. Una vez listo, retira las presas del caldo, desmenúzalas en trozos pequeños y reserva el caldo para más adelante, ya que se utilizará para dar más sabor al plato.
+
+Mientras tanto, prepara las verduras: corta las cebollas en juliana, y el locoto y el tomate en trozos pequeños. Pica finamente el perejil y los dientes de ajo. En una olla grande con un poco de aceite caliente, fríe la cebolla hasta que se vuelva transparente. Luego añade el orégano, el locoto, el tomate, el perejil, el ajo y el pimentón, removiendo constantemente hasta que las verduras se ablanden y liberen su aroma.
+
+A continuación, agrega tres tazas del caldo de pollo reservado a la olla con las verduras y mezcla bien. Incorpora el pollo desmenuzado y deja hervir a fuego medio durante unos 10 minutos, para que el ahogado y el pollo se integren por completo.
+
+Lava, pela y corta las papas en cuartos, y agrégalas a la preparación. Añade sal al gusto y deja cocinar a fuego medio por unos 20 minutos, o hasta que las papas estén blandas. Puedes comprobar su cocción pinchándolas con un tenedor: si se deshacen con facilidad, están listas.
+
+Finalmente, sirve el K’asauchu en platos hondos, procurando incluir tanto las papas como los trozos de pollo en cada porción. Puedes acompañar esta deliciosa sopa con una porción de llajua, la tradicional salsa picante boliviana que realza su sabor. El K’asauchu es un plato típico lleno de aroma, color y tradición, ideal para disfrutar en familia en los días fríos.
+
+
+</p>
+       </p><img src="imagenes/img3.jpg" alt="K'hasaucho"><p>Ideal para compartir en reuniones familiares y fiestas típicas.</p>
+</div>
+
+<div class="card"><h3>humitas tupiceñas</h3><h4>Ingredientes</h4><ul><li>10 tazas de granos de choclos tiernos bien molinos</li><li>una libra de manteca</li><li>3 huevos</li><li>Anis</li><li>Pasas de uva</li><li>azucar</li><li>sal</li><li>tres quesos medianos</li>
+<h4>Preparacion</h4><p>Paso 1 :
+Para preparar esta receta, se comienza colocando las diez tazas de choclo molido en un recipiente hondo.
+Paso 2 :
+A continuación, se rompen los tres huevos y se mezclan con el choclo.
+Paso 3 :
+Se agrega la manteca derretida, que no debe estar caliente, y se mezcla vigorosamente.
+Paso 4 :
+Seguidamente, se incorpora el ají colorado previamente frito en manteca.
+Paso 5 :
+Se añade media taza de azúcar al gusto, una cucharada colmada de sal (o según el gusto personal), el anís y las pasas de uva.
+Paso 6 :
+Todo se mezcla en forma enérgica hasta que la masa adquiera una textura esponjada.
+Paso 7 :
+Para la cocción, se pueden utilizar dos métodos: en una fuente enmantecada se extiende una capa de masa, luego se colocan tiras de queso al gusto y se cubre con otra capa de masa.
+Paso 8 :
+Para decorar, se disponen tajadas de queso sobre la superficie.
+Paso 9 :
+Otra opción es preparar las humintas en chala, utilizando las hojas que envuelven el choclo para sostener la masa.
+Paso 10 :
+Sobre una hoja amplia se coloca una o dos cucharadas de masa, una porción de queso fresco y se procede a envolver la masa con la chala, doblando los bordes hacia el interior para que la masa quede completamente cubierta.
+Paso 11 :.</p>
+</ul><p>.
+<p></p><img src="imagenes/imageno.jpg" alt="Huminta"><p>Su sabor dulce y suave lo convierte en un clásico de la gastronomía tupiceña.</p></div></p> </p></div>
+
+<div></div>
+</section>
+
+<!-- MÚSICA -->
+<section id="musica">
+<div class="section-title">Música de Tupiza</div>
+<div class="content">
+<div class="card"><p>A LAS DEL WILLI (Tonada tupiceña)</p><h3>Leo Vargas Wuayar</h3><a href="https://youtu.be/UclSYRHRmmY?si=Bf4EIZchKBxfruuP" target="_blank"><button>Escuchar</button></a></div>
+<div class="card"><p>TUPIZA</p><h3>Los Kjarkas</h3><a href="https://youtu.be/50OtGRrfnZs?si=_eaGWVhdkuM4p3rC" target="_blank"><button>Escuchar</button></a></div>
+<div class="card"><p>La Tupiceña "Luna Negra"</p><h3>Crizz García - Juan José Gamarra</h3><a href="https://youtu.be/lRXMSmDRzek?si=YhD6HCWk7wsYNBQw" target="_blank"><button>Escuchar</button></a></div>
+<div class="card"><p>PRETENCIOSA</p><h3>Los Llajuas</h3><a href="https://youtu.be/3svq4xVyxm4?si=f9InZqb3yajDL8z2" target="_blank"><button>Escuchar</button></a></div>
+</section>
+
+<!-- DANZA -->
+<section id="danza">
+<div class="section-title">Danzas de Tupiza</div>
+<div class="content">
+<div class="card"><h3>Tonada Chicheña</h3><p>Danza típica de Tupiza que representa la identidad cultural, alegría y espíritu del pueblo. Se baila en festividades locales y encuentros culturales.</p><img src="imagenes/img.3.jpg" alt="Danza chicheños"></div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+<div class="section-title">Galería de Cultura Tupiceña</div>
+<div class="gallery">
+<img src="imagenes/imag.6.jpg" alt="Danza 1">
+<img src="imagenes/imag.3.jpg" alt="Danza 2">
+<img src="imagenes/imag.9.jpg" alt="Danza 3">
+<img src="imagenes/img.8.jpg" alt="Danza 4">
+<img src="imagenes/img.22.jpg" alt="Danza 5">
+<img src="imagenes/imagp.jpg" alt="Festival 1">
+<img src="imagenes/imagen.jpg" alt="Festival 2">
+  <div class="card">
+    <p>Danza</p>
+    <h3>Tonada chicheña</h3>
+    <a href="https://youtu.be/yHFEqxvHGng?si=tnW5QL8MnD0Cde0P" target="_blank">
+      <button>Ver Video</button>
+    </a>
+  </div>
+</section>
+
+</div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox">
+<span class="close">&times;</span>
+<img class="lightbox-content" id="lightbox-img">
+</div>
+
+<!-- CONTACTO -->
+<section id="contactenos">
+<div class="section-title">Contáctanos</div>
+<div style="max-width:700px;margin:0 auto;padding:20px;">
+<form>
+<input type="text" placeholder="Nombre" style="width:100%;padding:10px;margin-bottom:10px;border-radius:5px;border:1px solid #ccc;">
+<input type="email" placeholder="Correo" style="width:100%;padding:10px;margin-bottom:10px;border-radius:5px;border:1px solid #ccc;">
+<textarea placeholder="Mensaje" rows="5" style="width:100%;padding:10px;margin-bottom:10px;border-radius:5px;border:1px solid #ccc;"></textarea>
+<button type="submit">Enviar</button>
+</form>
+<div class="map-container">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3797.905280101233!2d-65.72517978463068!3d-21.44120718692637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f4f5c1e6ef3f0b%3A0x3e49b47c8f7b!2sTupiza!5e0!3m2!1ses!2sbo!4v1600000000000!5m2!1ses!2sbo" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<img src="imagenes/img1.jpg" alt="Logo" style="width:80px;border-radius:50%;margin-bottom:10px;">
+<p>Tupiza</p>
+<h3>Datos de consultas</h3>
+<ul>
+<li>correo123@gmail.com</li>
+<li>73865218</li>
+<li><a href="#">Calle Andrade #550</a></li>
+</ul>
+<h3>Redes Sociales</h3>
+<ul>
+<li><a href="#">Facebook</a></li>
+<li><a href="#">TikTok</a></li>
+<li><a href="#">WhatsApp</a></li>
+</ul>
+<h3>Suscríbete a nuestro Newsletter</h3>
+<form>
+<input type="email" placeholder="Correo electrónico" style="padding:10px;border-radius:5px;border:none;margin-bottom:10px;">
+<button type="submit">Suscribirse</button>
+</form>
+<p>Derechos reservados - 2025 <a href="#">privado.org</a></p>
+</footer>
+
+<script>
+// ANIMACIÓN AL SCROLL
+const faders = document.querySelectorAll('.intro-section, .card');
+const appearOptions = { threshold: 0.2 };
+const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll){
+entries.forEach(entry=>{
+    if(!entry.isIntersecting) return;
+    entry.target.classList.add('visible');
+    appearOnScroll.unobserve(entry.target);
+});
+}, appearOptions);
+faders.forEach(fader => { appearOnScroll.observe(fader); });
+
+// LIGHTBOX
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.querySelector('.close');
+document.querySelectorAll('.gallery img').forEach(img=>{
+    img.addEventListener('click',()=>{ lightbox.style.display='block'; lightboxImg.src=img.src; });
+});
+closeBtn.addEventListener('click',()=>{ lightbox.style.display='none'; });
+lightbox.addEventListener('click',e=>{ if(e.target===lightbox){ lightbox.style.display='none'; } });
+</script>
+
 </body>
 </html>
